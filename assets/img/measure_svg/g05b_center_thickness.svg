@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11151d"/><stop offset="1" stop-color="#07090d"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#c4ccd8"/><stop offset=".55" stop-color="#aeb8c6"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient>
+  <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#c4ccd8"/><stop offset=".55" stop-color="#aeb8c6"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient>
+  <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#f0b400"/></linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".55"/></filter>
+  <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7a3d"/></marker>
+  <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e9eef5"/></marker>
+  <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa5b5"/></marker>
+</defs>
+<style>
+  text{font-family:'Segoe UI',Arial,sans-serif}
+  .kick{font-weight:800;font-size:13px;letter-spacing:2.6px;fill:#1b0b02}
+  .title{font-weight:800;font-size:42px;fill:#f4f6fa;letter-spacing:-1.2px}
+  .sub{font-weight:600;font-size:17px;fill:#98a2b3}
+  .h{font-weight:700;font-size:17px;fill:#fff}
+  .n{font-weight:500;font-size:14px;fill:#b7c0ce}
+  .tag{font-weight:800;font-size:12px;letter-spacing:1.4px;fill:#ffb37e}
+  .num{font-weight:800;font-size:15px;fill:#1b0b02}
+  .cap{font-weight:700;font-size:14px;fill:#ffb37e}
+</style>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<rect width="1200" height="800" fill="url(#grid)"/>
+<rect x="48" y="38" width="232" height="32" rx="16" fill="#ff6a2a"/>
+<text x="164.0" y="59" text-anchor="middle" class="kick">ЗАМЕР 05 · ПРИМЕР 2</text>
+<text x="48" y="116" class="title">Толщина центральной части</text>
+<text x="48" y="148" class="sub">От площадки под головку болта до плоскости ступицы</text>
+<rect x="48" y="166" width="1104" height="560" rx="24" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".09"/><rect x="420" y="340" width="220" height="250" rx="10" fill="#232c39" stroke="#8fa0b5" stroke-opacity=".55" stroke-width="2"/><rect x="500" y="430" width="150" height="72" fill="#0c1016" stroke="#8fa0b5" stroke-opacity=".45" stroke-width="2"/><path d="M500 430 h150 M500 502 h150" stroke="#0c1016" stroke-width="8"/><line x1="420" y1="300" x2="420" y2="660" stroke="#e9eef5" stroke-width="3" stroke-dasharray="10 7"/><line x1="640" y1="300" x2="640" y2="660" stroke="#ff7a3d" stroke-width="3" stroke-dasharray="10 7"/><text x="404" y="690" text-anchor="end" class="n">плоскость ступицы</text><text x="656" y="690" class="n">площадка под головку болта</text><rect x="380" y="256" width="370" height="24" rx="5" fill="url(#steel)" filter="url(#sh)" stroke="#7b8798" stroke-width="1.5"/><path d="M408 280 h24 v40 h-24 z" fill="url(#steel)" stroke="#7b8798" stroke-width="1.5"/><path d="M628 280 h24 v40 h-24 z" fill="url(#steel)" stroke="#7b8798" stroke-width="1.5"/><rect x="654" y="236" width="110" height="48" rx="9" fill="#202631" stroke="#6d7788" stroke-width="1.5"/><rect x="664" y="246" width="90" height="28" rx="4" fill="#9fb89a"/><text x="709" y="266" text-anchor="middle" style="font:700 15px Consolas,monospace;fill:#16200f">T = ? мм</text><line x1="420" y1="312" x2="640" y2="312" stroke="#ff7a3d" stroke-width="3" marker-start="url(#arrO)" marker-end="url(#arrO)"/><text x="530.0" y="330" text-anchor="middle" class="cap">T — толщина центральной части</text><rect x="700" y="430" width="430" height="272" rx="24" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".09"/><text x="726" y="468" class="tag">КАК МЕРИТЬ</text><text x="728" y="502" class="n"><tspan fill="#ffb37e" font-weight="800">1</tspan>  Найдите с обратной стороны плоскую</text><text x="728" y="524" class="n">    площадку прилегания диска к ступице.</text><text x="728" y="552" class="n"><tspan fill="#ffb37e" font-weight="800">2</tspan>  Приложите штангенциркуль с лицевой</text><text x="728" y="574" class="n">    стороны к площадке вокруг болтового отверстия.</text><text x="728" y="602" class="n"><tspan fill="#ffb37e" font-weight="800">3</tspan>  Измерьте расстояние до ступичной</text><text x="728" y="624" class="n">    плоскости с обратной стороны (глубиномером</text><text x="728" y="646" class="n">    или через отверстие).</text><text x="728" y="680" class="n" style="fill:#98a2b3">Если не удобно — зажмите диск в тисках через дерево.</text>
+<rect x="0" y="746" width="1200" height="54" fill="#07090c"/>
+<line x1="0" y1="746" x2="1200" y2="746" stroke="#fff" stroke-opacity=".1"/>
+<circle cx="58" cy="773" r="6" fill="#ff6a2a"/>
+<text x="76" y="779" class="n" style="fill:#d5dbe5;font-weight:600">Сейчас в модели T = 18 мм — предположение. После замера меняем PAD_THICK и длину стоек.</text>
+</svg>

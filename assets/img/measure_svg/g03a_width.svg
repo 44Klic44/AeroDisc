@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11151d"/><stop offset="1" stop-color="#07090d"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#c4ccd8"/><stop offset=".55" stop-color="#aeb8c6"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient>
+  <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#c4ccd8"/><stop offset=".55" stop-color="#aeb8c6"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient>
+  <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#f0b400"/></linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".55"/></filter>
+  <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7a3d"/></marker>
+  <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e9eef5"/></marker>
+  <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa5b5"/></marker>
+</defs>
+<style>
+  text{font-family:'Segoe UI',Arial,sans-serif}
+  .kick{font-weight:800;font-size:13px;letter-spacing:2.6px;fill:#1b0b02}
+  .title{font-weight:800;font-size:42px;fill:#f4f6fa;letter-spacing:-1.2px}
+  .sub{font-weight:600;font-size:17px;fill:#98a2b3}
+  .h{font-weight:700;font-size:17px;fill:#fff}
+  .n{font-weight:500;font-size:14px;fill:#b7c0ce}
+  .tag{font-weight:800;font-size:12px;letter-spacing:1.4px;fill:#ffb37e}
+  .num{font-weight:800;font-size:15px;fill:#1b0b02}
+  .cap{font-weight:700;font-size:14px;fill:#ffb37e}
+</style>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<rect width="1200" height="800" fill="url(#grid)"/>
+<rect x="48" y="38" width="232" height="32" rx="16" fill="#ff6a2a"/>
+<text x="164.0" y="59" text-anchor="middle" class="kick">ЗАМЕР 03 · ПРИМЕР 1</text>
+<text x="48" y="116" class="title">Ширина обода W</text>
+<text x="48" y="148" class="sub">Штангенциркуль: от наружной полки до внутренней</text>
+<rect x="48" y="166" width="720" height="560" rx="24" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".09"/><text x="74" y="204" class="tag">РАЗРЕЗ ОБОДА · ШИРИНА W</text><rect x="182" y="318" width="26" height="300" rx="10" fill="#cdd6e2" stroke="#7b8798" stroke-width="1.5"/><rect x="612" y="318" width="26" height="300" rx="10" fill="#cdd6e2" stroke="#7b8798" stroke-width="1.5"/><line x1="208" y1="366" x2="612" y2="366" stroke="#8fa0b5" stroke-width="10" stroke-linecap="round"/><line x1="208" y1="572" x2="612" y2="572" stroke="#8fa0b5" stroke-width="10" stroke-linecap="round"/><line x1="208" y1="462" x2="372" y2="462" stroke="#6f7c8e" stroke-width="18" stroke-linecap="round"/><line x1="448" y1="462" x2="612" y2="462" stroke="#6f7c8e" stroke-width="18" stroke-linecap="round"/><rect x="362" y="336" width="96" height="270" rx="16" fill="#1d2531" stroke="#8fa0b5" stroke-opacity=".55" stroke-width="2"/><text x="126" y="328" text-anchor="middle" class="n">внутренняя</text><text x="126" y="348" text-anchor="middle" class="n">полка</text><text x="694" y="328" text-anchor="middle" class="n">наружная</text><text x="694" y="348" text-anchor="middle" class="n">полка (лицо)</text><rect x="162" y="226" width="554" height="24" rx="6" fill="url(#steel)" stroke="#7b8798" stroke-width="1.5" filter="url(#sh)"/><path d="M184 250 h28 v68 h-28 z" fill="url(#steel)" stroke="#7b8798" stroke-width="1.5"/><path d="M608 250 h28 v68 h-28 z" fill="url(#steel)" stroke="#7b8798" stroke-width="1.5"/><rect x="658" y="188" width="150" height="66" rx="12" fill="#202631" stroke="#6d7788" stroke-width="1.5"/><rect x="670" y="200" width="126" height="38" rx="5" fill="#9fb89a"/><text x="733" y="226" text-anchor="middle" style="font:700 17px Consolas,monospace;fill:#16200f">W = ? мм</text><line x1="208" y1="652" x2="612" y2="652" stroke="#ff7a3d" stroke-width="3" marker-start="url(#arrO)" marker-end="url(#arrO)"/><text x="410.0" y="686" text-anchor="middle" class="cap">W — ширина обода между полками</text><rect x="792" y="166" width="360" height="560" rx="24" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".09"/><text x="818" y="204" class="tag">КАК СЧИТАТЬ</text><text x="820" y="256" class="title" style="font-size:40px">8J = 203,2 мм</text><text x="820" y="286" class="n">8 дюймов × 25,4 мм. Это ширина обода W.</text><line x1="820" y1="310" x2="1124" y2="310" stroke="#fff" stroke-opacity=".1"/><text x="820" y="344" class="h" style="font-size:16px">Как мерить</text><text x="820" y="372" class="n">1. Снимите колесо с машины.</text><text x="820" y="398" class="n">2. Положите диск на ровную поверхность.</text><text x="820" y="424" class="n">3. Губки штангенциркуля — по наружным</text><text x="820" y="446" class="n">   плоскостям полок (не по шине!).</text><text x="820" y="472" class="n">4. Запишите W, мм.</text><rect x="820" y="506" width="304" height="104" rx="16" fill="#ff6a2a" fill-opacity=".09" stroke="#ff6a2a" stroke-opacity=".32"/><text x="842" y="538" class="cap">ЗАЧЕМ</text><text x="842" y="564" class="n" style="fill:#e7ecf3">Ширина W нужна для расчёта вылета ET</text><text x="842" y="588" class="n" style="fill:#e7ecf3">и проверки, какой диск у вас реально стоит.</text><text x="820" y="656" class="n" style="fill:#98a2b3">У штатного 7.5J: W = 190,5 мм.</text><text x="820" y="682" class="n" style="fill:#98a2b3">У диска из объявления 8J: W = 203,2 мм.</text>
+<rect x="0" y="746" width="1200" height="54" fill="#07090c"/>
+<line x1="0" y1="746" x2="1200" y2="746" stroke="#fff" stroke-opacity=".1"/>
+<circle cx="58" cy="773" r="6" fill="#ff6a2a"/>
+<text x="76" y="779" class="n" style="fill:#d5dbe5;font-weight:600">Ширина обода маркируется в дюймах (8J). Замер нужен, чтобы убедиться в маркировке и посчитать ET.</text>
+</svg>

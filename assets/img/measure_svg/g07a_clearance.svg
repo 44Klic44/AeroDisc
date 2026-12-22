@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11151d"/><stop offset="1" stop-color="#07090d"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#c4ccd8"/><stop offset=".55" stop-color="#aeb8c6"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient>
+  <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#c4ccd8"/><stop offset=".55" stop-color="#aeb8c6"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient>
+  <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#f0b400"/></linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".55"/></filter>
+  <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7a3d"/></marker>
+  <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e9eef5"/></marker>
+  <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa5b5"/></marker>
+</defs>
+<style>
+  text{font-family:'Segoe UI',Arial,sans-serif}
+  .kick{font-weight:800;font-size:13px;letter-spacing:2.6px;fill:#1b0b02}
+  .title{font-weight:800;font-size:42px;fill:#f4f6fa;letter-spacing:-1.2px}
+  .sub{font-weight:600;font-size:17px;fill:#98a2b3}
+  .h{font-weight:700;font-size:17px;fill:#fff}
+  .n{font-weight:500;font-size:14px;fill:#b7c0ce}
+  .tag{font-weight:800;font-size:12px;letter-spacing:1.4px;fill:#ffb37e}
+  .num{font-weight:800;font-size:15px;fill:#1b0b02}
+  .cap{font-weight:700;font-size:14px;fill:#ffb37e}
+</style>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<rect width="1200" height="800" fill="url(#grid)"/>
+<rect x="48" y="38" width="232" height="32" rx="16" fill="#ff6a2a"/>
+<text x="164.0" y="59" text-anchor="middle" class="kick">ЗАМЕР 07 · ПРИМЕР 1</text>
+<text x="48" y="116" class="title">Зазоры на автомобиле</text>
+<text x="48" y="148" class="sub">Линейка между колесом и суппортом / аркой / стойкой</text>
+<rect x="48" y="166" width="720" height="560" rx="24" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".09"/><text x="74" y="204" class="tag">СХЕМА: КОЛЕСО В АРКЕ · ВИД СБОКУ</text><path d="M70 640 L70 370 Q90 210 380 196 Q670 210 690 370 L690 640" fill="none" stroke="#3a4657" stroke-width="26" stroke-linecap="round"/><path d="M70 640 L70 370 Q90 210 380 196 Q670 210 690 370 L690 640" fill="none" stroke="#8fa0b5" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 8"/><circle cx="380" cy="488" r="118" fill="#1b222d" stroke="#8fa0b5" stroke-opacity=".45" stroke-width="3" stroke-dasharray="10 7"/><path d="M452 386 q52 22 44 82 l-34 -6 q8 -40 -30 -56 z" fill="#ff6a2a" fill-opacity=".75" stroke="#ffb37e" stroke-width="2"/><circle cx="380" cy="488" r="186" fill="none" stroke="#1b2330" stroke-width="42"/><circle cx="380" cy="488" r="165" fill="none" stroke="#c8d1dd" stroke-width="12"/><line x1="389.3" y1="459.5" x2="429.4" y2="335.8" stroke="#c8d1dd" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/><line x1="410.0" y1="488.0" x2="540.0" y2="488.0" stroke="#c8d1dd" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/><line x1="389.3" y1="516.5" x2="429.4" y2="640.2" stroke="#c8d1dd" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/><line x1="355.7" y1="505.6" x2="250.6" y2="582.0" stroke="#c8d1dd" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/><line x1="355.7" y1="470.4" x2="250.6" y2="394.0" stroke="#c8d1dd" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/><circle cx="380" cy="488" r="38" fill="#202936" stroke="#c8d1dd" stroke-width="3"/><line x1="508" y1="396" x2="530" y2="430" stroke="#ffb37e" stroke-width="3" marker-start="url(#arrO)" marker-end="url(#arrO)"/><text x="550" y="396" class="cap">1 · до суппорта</text><line x1="380" y1="236" x2="380" y2="198" stroke="#ffb37e" stroke-width="3" marker-start="url(#arrO)" marker-end="url(#arrO)"/><text x="396" y="222" class="cap">2 · до крыла</text><line x1="192" y1="508" x2="100" y2="508" stroke="#ffb37e" stroke-width="3" marker-start="url(#arrO)" marker-end="url(#arrO)"/><text x="78" y="542" class="cap">3 · до стойки</text><path d="M252 638 q-34 28 -66 14" fill="none" stroke="#e9eef5" stroke-width="3" marker-end="url(#arrW)"/><text x="60" y="694" class="n">на вывороте руля</text><text x="408" y="704" text-anchor="middle" class="n">Чем меньше зазор — тем тоньше и ниже должна быть накладка</text><rect x="792" y="166" width="360" height="560" rx="24" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".09"/><text x="818" y="204" class="tag">ЧТО ПРОВЕРИТЬ НА МАШИНЕ</text><text x="820" y="242" class="h" style="font-size:17px">До суппорта и скобы</text><text x="820" y="266" class="n">Линейкой через спицы; на вывороте руля</text><text x="820" y="324" class="h" style="font-size:17px">До крыла и подкрылка</text><text x="820" y="348" class="n">С вывернутыми колёсами и парой пассажиров</text><text x="820" y="406" class="h" style="font-size:17px">До амортизатора</text><text x="820" y="430" class="n">Расстояние от внутренней кромки диска</text><text x="820" y="488" class="h" style="font-size:17px">До грузиков и вентиля</text><text x="820" y="512" class="n">Отметить, где стоят, и предусмотреть вырезы</text><rect x="820" y="572" width="304" height="126" rx="16" fill="#ff6a2a" fill-opacity=".09" stroke="#ff6a2a" stroke-opacity=".32"/><text x="842" y="604" class="cap">ПОЧЕМУ ЭТО ВАЖНО</text><text x="842" y="630" class="n" style="fill:#e7ecf3">Колпак выступает за кромку на 26 мм,</text><text x="842" y="654" class="n" style="fill:#e7ecf3">а диск в объявлении — ET35 вместо ET49.</text><text x="842" y="678" class="n" style="fill:#e7ecf3">Зазор меньше 10 мм — риск задевания.</text>
+<rect x="0" y="746" width="1200" height="54" fill="#07090c"/>
+<line x1="0" y1="746" x2="1200" y2="746" stroke="#fff" stroke-opacity=".1"/>
+<circle cx="58" cy="773" r="6" fill="#ff6a2a"/>
+<text x="76" y="779" class="n" style="fill:#d5dbe5;font-weight:600">Мерить на подъёмнике или на ровной площадке. Колёса вывешены и под нагрузкой — зазоры разные.</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11151d"/><stop offset="1" stop-color="#07090d"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#c4ccd8"/><stop offset=".55" stop-color="#aeb8c6"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient>
+  <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2f5f9"/><stop offset=".45" stop-color="#c4ccd8"/><stop offset=".55" stop-color="#aeb8c6"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient>
+  <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#f0b400"/></linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".55"/></filter>
+  <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7a3d"/></marker>
+  <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e9eef5"/></marker>
+  <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa5b5"/></marker>
+</defs>
+<style>
+  text{font-family:'Segoe UI',Arial,sans-serif}
+  .kick{font-weight:800;font-size:13px;letter-spacing:2.6px;fill:#1b0b02}
+  .title{font-weight:800;font-size:42px;fill:#f4f6fa;letter-spacing:-1.2px}
+  .sub{font-weight:600;font-size:17px;fill:#98a2b3}
+  .h{font-weight:700;font-size:17px;fill:#fff}
+  .n{font-weight:500;font-size:14px;fill:#b7c0ce}
+  .tag{font-weight:800;font-size:12px;letter-spacing:1.4px;fill:#ffb37e}
+  .num{font-weight:800;font-size:15px;fill:#1b0b02}
+  .cap{font-weight:700;font-size:14px;fill:#ffb37e}
+</style>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<rect width="1200" height="800" fill="url(#grid)"/>
+<rect x="48" y="38" width="232" height="32" rx="16" fill="#ff6a2a"/>
+<text x="164.0" y="59" text-anchor="middle" class="kick">ЗАМЕР 01 · ПРИМЕР 2</text>
+<text x="48" y="116" class="title">Маркировка на обратной стороне</text>
+<text x="48" y="148" class="sub">Как сфотографировать клеймо, чтобы его прочитали</text>
+<rect x="48" y="166" width="552" height="560" rx="24" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".09"/><text x="74" y="204" class="tag">КАЧЕСТВО ФОТО</text><circle cx="324" cy="410" r="168" fill="#10151d" stroke="#ff6a2a" stroke-width="5"/><circle cx="324" cy="410" r="150" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/><text x="324" y="360" text-anchor="middle" style="font:700 34px Consolas,monospace;fill:#e9eef5;letter-spacing:2px">8Jx18 ET35</text><text x="324" y="412" text-anchor="middle" style="font:700 25px Consolas,monospace;fill:#ffb37e;letter-spacing:1.5px">A1774011500</text><text x="324" y="458" text-anchor="middle" style="font:600 16px Segoe UI;fill:#8f9aab">MERCEDES-BENZ · GERMANY</text><line x1="452" y1="528" x2="524" y2="600" stroke="#ff6a2a" stroke-width="14" stroke-linecap="round"/><text x="324" y="686" text-anchor="middle" class="n">Так должна выглядеть читаемая маркировка на фото</text><rect x="624" y="166" width="528" height="560" rx="24" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".09"/><text x="650" y="204" class="tag">ЧЕК-ЛИСТ ФОТО</text><text x="664" y="234" style="font:800 22px Segoe UI;fill:#4bd39a">✔</text><text x="700" y="232" class="h" style="font-size:18px">Клеймо целиком и крупно</text><text x="700" y="256" class="n">Все цифры в фокусе, без обрезки по краям</text><text x="664" y="314" style="font:800 22px Segoe UI;fill:#4bd39a">✔</text><text x="700" y="312" class="h" style="font-size:18px">Свет сбоку / фонарик</text><text x="700" y="336" class="n">Чтобы цифры не бликовали на чёрном лаке</text><text x="664" y="394" style="font:800 22px Segoe UI;fill:#4bd39a">✔</text><text x="700" y="392" class="h" style="font-size:18px">Два кадра</text><text x="700" y="416" class="n">Общий вид диска сзади + макро с маркировкой</text><line x1="664" y1="466" x2="1116" y2="466" stroke="#fff" stroke-opacity=".1"/><text x="664" y="502" style="font:800 22px Segoe UI;fill:#ff7373">✘</text><text x="700" y="500" class="h" style="font-size:18px">Блик или размыто</text><text x="700" y="524" class="n">Цифры не читаются — придётся переснимать</text><text x="664" y="582" style="font:800 22px Segoe UI;fill:#ff7373">✘</text><text x="700" y="580" class="h" style="font-size:18px">Только часть надписи</text><text x="700" y="604" class="n">Нужны и ширина/ET, и номер детали</text><rect x="664" y="604" width="452" height="88" rx="16" fill="#ff6a2a" fill-opacity=".09" stroke="#ff6a2a" stroke-opacity=".32"/><text x="686" y="636" class="cap">ПРИШЛИТЕ ФОТО В ЧАТ</text><text x="686" y="662" class="n" style="fill:#e7ecf3">По маркировке сверим диск и обновим параметры модели.</text>
+<rect x="0" y="746" width="1200" height="54" fill="#07090c"/>
+<line x1="0" y1="746" x2="1200" y2="746" stroke="#fff" stroke-opacity=".1"/>
+<circle cx="58" cy="773" r="6" fill="#ff6a2a"/>
+<text x="76" y="779" class="n" style="fill:#d5dbe5;font-weight:600">VIN и личные данные в кадр не попадают. Достаточно клейма и общего вида обратной стороны.</text>
+</svg>

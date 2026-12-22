@@ -1,78 +1,77 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'aerodisc.measurements.v1';
-  const checkboxes = Array.from(document.querySelectorAll('#measure-grid input[type="checkbox"][data-check]'));
-  const countEl = document.getElementById('check-count');
-  const totalEl = document.getElementById('check-total');
+  const STORAGE_KEY = 'aerodisc.measurements.v2';
+  const boxes = Array.from(document.querySelectorAll('input[data-check]'));
+  const total = boxes.length;
+  const fill = document.getElementById('progress-fill');
+  const text = document.getElementById('progress-text');
   const resetBtn = document.getElementById('reset-checks');
 
-  function readState() {
+  function read() {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       return parsed && typeof parsed === 'object' ? parsed : {};
-    } catch (error) {
+    } catch (e) {
       return {};
     }
   }
 
-  function writeState(state) {
+  function write(state) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (error) {
-      /* localStorage может быть отключён — чек-лист продолжит работать без сохранения */
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      /* localStorage недоступен — просто не сохраняем */
     }
   }
 
-  function updateCounter() {
-    const done = checkboxes.filter((box) => box.checked).length;
-    if (countEl) countEl.textContent = String(done);
-    if (totalEl) totalEl.textContent = String(checkboxes.length);
+  function update() {
+    const done = boxes.filter((b) => b.checked).length;
+    if (fill) fill.style.width = total ? `${(done / total) * 100}%` : '0%';
+    if (text) text.textContent = `${done} / ${total} замеров`;
+    boxes.forEach((b) => {
+      const card = b.closest('[data-measure]');
+      if (card) card.classList.toggle('is-done', b.checked);
+    });
   }
 
-  if (checkboxes.length) {
-    const state = readState();
-    for (const box of checkboxes) {
-      box.checked = Boolean(state[box.dataset.check]);
-      box.addEventListener('change', () => {
-        const next = readState();
-        if (box.checked) next[box.dataset.check] = true;
-        else delete next[box.dataset.check];
-        writeState(next);
-        updateCounter();
+  if (total) {
+    const state = read();
+    boxes.forEach((b) => {
+      b.checked = Boolean(state[b.dataset.check]);
+      b.addEventListener('change', () => {
+        const next = read();
+        if (b.checked) next[b.dataset.check] = true;
+        else delete next[b.dataset.check];
+        write(next);
+        update();
       });
-    }
-    updateCounter();
-
+    });
+    update();
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        for (const box of checkboxes) box.checked = false;
-        writeState({});
-        updateCounter();
+        boxes.forEach((b) => { b.checked = false; });
+        write({});
+        update();
       });
     }
   }
 
-  // Подсветка активного раздела в навигации
-  const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && sections.length) {
-    const byId = new Map(navLinks.map((link) => [link.getAttribute('href').slice(1), link]));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          for (const link of navLinks) link.classList.remove('is-current');
-          const active = byId.get(entry.target.id);
-          if (active) active.classList.add('is-current');
-        }
-      },
-      { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 }
-    );
-    for (const section of sections) observer.observe(section);
+  // Подсветка текущего раздела в меню
+  const links = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+  if ('IntersectionObserver' in window && links.length) {
+    const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) => a.classList.remove('is-current'));
+        const active = byId.get(entry.target.id);
+        if (active) active.classList.add('is-current');
+      });
+    }, { rootMargin: '-30% 0px -60% 0px', threshold: 0.01 });
+    byId.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
   }
 })();
