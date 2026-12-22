@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AeroDisc — проект 3D-печатной накладки-аэродиска для Mercedes-Benz A-Class W177. 3D-модель, замеры, план работ и статус.">
+  <meta name="theme-color" content="#08090c">
+  <title>AeroDisc — проект аэродиска для Mercedes A-Class W177</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090c'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23ff5a1f' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23ffb46b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23ff5a1f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="AeroDisc — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="19" stroke="currentColor" stroke-width="2.4"/>
+            <circle cx="22" cy="22" r="14.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3.2 3.6"/>
+            <path d="M22 13.5l7.4 4.2v8.6L22 30.5l-7.4-4.2v-8.6L22 13.5Z" stroke="currentColor" stroke-width="2"/>
+            <circle cx="22" cy="22" r="2.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">Aero<span>Disc</span></span>
+        <span class="brand-tag">v4 draft</span>
+      </a>
+      <nav class="nav" aria-label="Разделы страницы">
+        <a href="#model">3D-модель</a>
+        <a href="#geometry">Геометрия</a>
+        <a href="#mount">Крепление</a>
+        <a href="#specs">Размеры</a>
+        <a href="#plan">План</a>
+        <a href="#tools">Инструменты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Проект · 3D-печать · Mercedes-Benz A-Class W177</p>
+        <h1>Аэродиск<br><span>своими руками.</span></h1>
+        <p class="lead">Спортивный колпак-накладка поверх штатного диска Mercedes. Цель — не картинка, а печатная модель, которая садится на реальное колесо с зазорами, крепежом и запасом прочности.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#model">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8.5 4.9v9.8L12 22.6l-8.5-4.9V7.9L12 3Zm0 2.3L5.9 8.8 12 12.3l6.1-3.5L12 5.3Zm-6.7 5.2v5.6l5.9 3.4v-5.6l-5.9-3.4Zm13.4 0l-5.9 3.4v5.6l5.9-3.4v-5.6Z"/></svg>
+            Смотреть 3D-модель
+          </a>
+          <a class="btn btn-ghost" href="#plan">Что осталось сделать</a>
+        </div>
+
+        <div class="hero-facts" aria-label="Ключевые факты">
+          <div><strong>Ø 495</strong><span>мм — черновик</span></div>
+          <div><strong>5×112</strong><span>болты, DIA 66.6</span></div>
+          <div><strong>18″</strong><span>8J · ET35 (объявление)</span></div>
+          <div><strong>0 / 12</strong><span>замеров снято</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-panel card" aria-label="Статус проекта">
+        <div class="panel-top">
+          <div>
+            <p class="kicker">Текущий этап</p>
+            <h2>Черновик v4</h2>
+          </div>
+          <div class="progress-ring" style="--value: 40" role="img" aria-label="Готовность проекта 40 процентов">
+            <span>40%</span>
+          </div>
+        </div>
+        <div class="progress-bar" aria-hidden="true"><i style="width:40%"></i></div>
+        <ul class="status-list">
+          <li class="ok"><span>Готово</span> параметрическая модель, STL, .blend, 3D-вьюер</li>
+          <li class="ok"><span>Готово</span> Blender, Cura, FreeCAD установлены</li>
+          <li class="warn"><span>Блокер</span> точные размеры вашего диска и болтов</li>
+          <li class="bad"><span>Не готово</span> крепёж, разрез на сегменты, печать</li>
+        </ul>
+        <a class="panel-link" href="#blockers">Главное, что нельзя упустить <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <!-- CRITICAL CALLOUTS -->
+    <section class="wrap critical" id="blockers" aria-label="Критически важное">
+      <div class="critical-head">
+        <span class="pill pill-hot">Без воды</span>
+        <h2>Что критично сделать до печати</h2>
+      </div>
+      <div class="critical-grid">
+        <article class="critical-card">
+          <span class="num">01</span>
+          <h3>Диск из объявления — не штатный</h3>
+          <p>Для W177 штатные 18″ — <b>7.5J×18 ET49</b>, а в объявлении <b>8J×18 ET35</b>. С учётом ширины внешний борт уходит наружу на <b>20,35 мм</b> (14 мм за счёт ET + 6,35 мм за счёт ширины). Накладка добавляет ещё 26 мм за кромку — край колпака оказывается примерно на 46 мм дальше штатной кромки. Проверить арку, крыло и суппорт обязательно.</p>
+        </article>
+        <article class="critical-card">
+          <span class="num">02</span>
+          <h3>Крепление v4 — только концепт</h3>
+          <p>Печатными стойками нельзя зажимать колесо. Штатные болты тянут диск как обычно (≈130 Н·м), накладка крепится отдельно — к головкам болтов через стальные переходники токарной работы.</p>
+        </article>
+        <article class="critical-card">
+          <span class="num">03</span>
+          <h3>Нет замеров рельефа и болтов</h3>
+          <p>Высота спиц, толщина центральной части (в модели принято 18 мм), форма седла болта и размер головки неизвестны. Без них нельзя гарантировать зазор 2–3 мм и спроектировать крепёж.</p>
+        </article>
+        <article class="critical-card">
+          <span class="num">04</span>
+          <h3>Нет принтера, материала и сегментов</h3>
+          <p>Целая модель Ø495 мм не влезет на типовой стол 220–256 мм. Нужны модель принтера, материал, сопло и деление на сегменты с замками. Также нет рёбер жёсткости и балансировки.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3D MODEL -->
+    <section class="section wrap" id="model">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num-chip">01</span> 3D-модель</p>
+          <h2>Черновик v4 в объёме</h2>
+        </div>
+        <p class="section-lead">Это настоящие STL, сгенерированные из <code>src/aerodisc_params.py</code>. Вращайте мышью, разносите гайку, смотрите разрез. Всё работает офлайн, без CDN.</p>
+      </div>
+
+      <div class="viewer-layout">
+        <div class="viewer-card card">
+          <div class="viewer-toolbar" role="toolbar" aria-label="Режимы просмотра модели">
+            <div class="segmented" role="group" aria-label="Вид">
+              <button type="button" data-view-mode="assembled" class="is-active" aria-pressed="true">Собрано</button>
+              <button type="button" data-view-mode="exploded" aria-pressed="false">Разнести</button>
+              <button type="button" data-view-mode="section" aria-pressed="false">Разрез</button>
+              <button type="button" data-view-mode="wireframe" aria-pressed="false">Сетка</button>
+            </div>
+            <div class="viewer-tools">
+              <button type="button" id="btn-rotate" class="icon-btn is-active" aria-pressed="true" title="Автоповорот">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.7A5 5 0 1 0 12 7v2.8L7.8 6.4 12 3v2Z"/></svg>
+                <span>Вращать</span>
+              </button>
+              <button type="button" id="btn-reset" class="icon-btn" title="Сбросить вид">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+                <span>Сброс</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="viewer-stage" id="viewer-stage">
+            <canvas id="viewer-canvas" aria-label="Интерактивная 3D-модель аэродиска AeroDisc v4"></canvas>
+            <div class="viewer-loading" id="viewer-loading">
+              <span class="spinner" aria-hidden="true"></span>
+              <strong>Загружаем геометрию</strong>
+              <span>накладка + гайка · 1:1</span>
+            </div>
+            <div class="viewer-badge top-left">STL · v4 · 1:1 · мм</div>
+            <div class="viewer-badge bottom-left">ЛКМ — вращать · колесо — масштаб</div>
+            <div class="viewer-badge bottom-right">Ø 495 × 74.6 мм</div>
+          </div>
+
+          <div class="viewer-footer">
+            <p id="viewer-status">Собрано: накладка + гайка в кармане</p>
+            <p class="mono">watertight ✓ · 14 852 + 4 252 треугольника</p>
+          </div>
+        </div>
+
+        <aside class="passport card" aria-label="Паспорт модели">
+          <div class="passport-head">
+            <div>
+              <p class="kicker">Паспорт модели</p>
+              <h3>AeroDisc v4</h3>
+            </div>
+            <span class="pill pill-ok">WATERTIGHT</span>
+          </div>
+          <dl class="spec-list">
+            <div><dt>Накладка, габарит</dt><dd>Ø 495 × 74.6 мм</dd></div>
+            <div><dt>Диаметр по юбке</dt><dd>Ø 490 + зазор 0.5</dd></div>
+            <div><dt>Плоское поле</dt><dd>Ø 390 мм</dd></div>
+            <div><dt>Окон по кругу</dt><dd>20 шт · перемычка 14 мм</dd></div>
+            <div><dt>Подъём кольца</dt><dd>24 мм от поля · ~25°</dd></div>
+            <div><dt>Углубление в центре</dt><dd>Ø 192 → 152 · глуб. 24 мм</dd></div>
+            <div><dt>Гайка</dt><dd>Ø 140 · шестигранник 104 мм</dd></div>
+            <div><dt>Объём (сплошной)</dt><dd>767.2 + 148.5 см³</dd></div>
+            <div><dt>Крепление</dt><dd class="warn-text">концепт, не проверено</dd></div>
+          </dl>
+          <div class="passport-actions">
+            <a class="btn btn-small" href="models/aerodisc_draft_v4.stl" download>Накладка .stl</a>
+            <a class="btn btn-small" href="models/aerodisc_nut_v4.stl" download>Гайка .stl</a>
+            <a class="btn btn-small btn-ghost" href="cad/aerodisc_v4.blend" download>Сцена .blend</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="gallery">
+        <figure class="card media-card">
+          <img src="assets/img/reference_rotiform.png" alt="Референс: белый аэродиск Rotiform с окнами по краю и центральной гайкой" loading="lazy">
+          <figcaption><span>Референс</span> Форма, которую берём за основу: выпуклое кольцо с окнами, поле, центральная гайка.</figcaption>
+        </figure>
+        <figure class="card media-card">
+          <img src="assets/img/render_v4.png" alt="Рендер нашей модели AeroDisc v4 в Blender Cycles: серебристая накладка с 20 окнами и графитовая шестигранная гайка" loading="lazy">
+          <figcaption><span>Наш черновик v4</span> Рендер из <code>cad/aerodisc_v4.blend</code> · Blender 5.3 Cycles.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- GEOMETRY -->
+    <section class="section wrap" id="geometry">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num-chip">02</span> Геометрия</p>
+          <h2>Форма по вашей схеме</h2>
+        </div>
+        <p class="section-lead">Внешнее кольцо поднимается наружу, затем идёт плоское поле, в центре — глубокое углубление с болтами и гайкой-крышкой. Не «плоский диск».</p>
+      </div>
+
+      <div class="geometry-layout">
+        <figure class="card media-card diagram-card">
+          <img src="assets/img/aerodisc_preview_v4.png" alt="Превью v4: 3D-вид и разрез профиля с размерами" loading="lazy">
+          <figcaption><span>Профиль v4</span> Слева — объём, справа — разрез: кольцо +26 мм, поле, центральное углубление и стойки.</figcaption>
+        </figure>
+
+        <div class="geometry-copy">
+          <ol class="step-list">
+            <li>
+              <span class="step-num">1</span>
+              <div><h3>Внешнее кольцо с окнами</h3><p>От радиуса 195 мм поднимается наружу к кромке Ø495 мм на 26 мм от плоскости кромки. 20 окон, перемычки 14 мм, скругления 5 мм.</p></div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div><h3>Плоское поле</h3><p>Кольцо Ø390 мм на глубине −2 мм. Это база, от которой считаются подъём кольца и центральный конус.</p></div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div><h3>Центральное углубление</h3><p>Конус от Ø192 до Ø152 мм, дно на 22 мм от плоскости кромки. Внутри — карман глубиной 2.5 мм под фланец гайки и пять стоек.</p></div>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <div><h3>Гайка-крышка</h3><p>Фланец Ø140 мм с шестигранником 104 мм под ключ. Закрывает все пять отверстий под болты. В черновике держится на одном винте M5 — это временно.</p></div>
+            </li>
+          </ol>
+          <div class="note">
+            <strong>Важно:</strong> углы и глубины сняты «на глаз» с референса и являются параметрами черновика. После замеров меняются константы в начале <code>src/aerodisc_params.py</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOUNT -->
+    <section class="section wrap" id="mount">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num-chip">03</span> Крепление</p>
+          <h2>Как накладка держится на колесе</h2>
+        </div>
+        <p class="section-lead">За край держать нельзя. Колёсные болты работают штатно, накладка — отдельно. Всё, что ниже — концепция, которую нужно подтвердить реальными деталями.</p>
+      </div>
+
+      <div class="warning-banner" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2Zm0 4.1L19.9 19H4.1L12 6.1ZM11 10v4h2v-4h-2Zm0 5.5v2h2v-2h-2Z"/></svg>
+        <p><b>Безопасность.</b> Нельзя прижимать колесо к ступице через пластиковую втулку и нельзя сверлить штатные колёсные болты самостоятельно. Момент затяжки колёсных болтов — порядка 130 Н·м (уточните по инструкции к вашей машине). Стальные переходники должен изготовить и проверить токарь / тюнинг-мастерская.</p>
+      </div>
+
+      <div class="mount-layout">
+        <figure class="card media-card diagram-card">
+          <img src="assets/img/aerodisc_mount_scheme.png" alt="Схема крепления: гайка-крышка, центральный винт, пять стоек на болтах, винты M8, стальные болты, центральная часть диска" loading="lazy">
+          <figcaption><span>Схема из v4</span> Цифры 1–6: гайка, винт M5, стойки, болты, винты M8, центральная часть диска.</figcaption>
+        </figure>
+
+        <div class="mount-cards">
+          <article class="mini-card">
+            <h3>Что держит колесо</h3>
+            <p>Пять штатных стальных болтов M14×1.5 (проверить по факту) входят в свои сёдла и затягивают диск на ступице с штатным моментом. Накладка в этом не участвует.</p>
+          </article>
+          <article class="mini-card">
+            <h3>Что держит накладку</h3>
+            <p>В головку каждого колёсного болта (или в специальный двухступенчатый болт) вкручивается винт M8 с шайбой. Он прижимает пластиковую стойку накладки. Затем центральная гайка закрывает все пять винтов.</p>
+          </article>
+          <article class="mini-card danger">
+            <h3>Что нужно переделать</h3>
+            <p>Сейчас в модели стойки заканчиваются на 48.6 мм, отверстия Ø26 мм, резьба и упор под винт M8 не смоделированы. Нужны реальные размеры головки болта, форма седла (R14 или конус), выбор готовых болтов/заказ переходников и только потом — финальная геометрия.</p>
+          </article>
+          <article class="mini-card">
+            <h3>Чем держится гайка</h3>
+            <p>В черновике — винт M5 в бобышку накладки. Это слабое место: для финала лучше крупная резьба / байонет / винт с фиксатором резьбы. Решение принимаем после выбора материалов и сборки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section class="section wrap" id="specs">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num-chip">04</span> Размеры</p>
+          <h2>Что известно, а что надо измерить</h2>
+        </div>
+        <p class="section-lead">Из интернета берём только посадочные размеры. Рельеф спиц, головки болтов и толщину центральной части диска не публикует никто — это снимается с колеса.</p>
+      </div>
+
+      <div class="table-scroll card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Значение</th>
+              <th>Источник</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Автомобиль</td>
+              <td>Mercedes A-Class W177, 2018, 1.3, AMG Style, хэтчбек</td>
+              <td>Со слов / история</td>
+              <td><span class="tag tag-warn">проверить VIN</span></td>
+            </tr>
+            <tr>
+              <td>Штатный диск 18″ W177</td>
+              <td><b>7.5J×18 ET49</b>, 5×112, DIA 66.6, шина 225/45 R18</td>
+              <td>Каталоги OEM: A1774011500 и подборки</td>
+              <td><span class="tag tag-ok">подтверждено</span></td>
+            </tr>
+            <tr>
+              <td>Вариант AMG A35 (справочно)</td>
+              <td>8J×18 ET40, 5×112, 235/40 R18</td>
+              <td>Каталоги OEM</td>
+              <td><span class="tag tag-ok">подтверждено</span></td>
+            </tr>
+            <tr>
+              <td>Диск из объявления</td>
+              <td><b>8J×18 ET35</b>, 5×112, DIA 66.6, литой</td>
+              <td>Объявление продавца</td>
+              <td><span class="tag tag-bad">не совпадает со штатным</span></td>
+            </tr>
+            <tr>
+              <td>Наружный диаметр кромки обода</td>
+              <td>≈ 490 мм (в модели юбка под 490, наружный Ø495)</td>
+              <td>Стандарт 18″ + замер</td>
+              <td><span class="tag tag-warn">измерить</span></td>
+            </tr>
+            <tr>
+              <td>Вылет / положение диска</td>
+              <td>ET35 → плоскость ступицы ≈ 66.6 мм от внешней кромки 8J</td>
+              <td>Расчёт: 101.6 − 35</td>
+              <td><span class="tag tag-warn">проверить на машине</span></td>
+            </tr>
+            <tr>
+              <td>Высота спиц и рельеф</td>
+              <td>неизвестно</td>
+              <td>Только замер линейкой/штангенциркулем</td>
+              <td><span class="tag tag-bad">блокер</span></td>
+            </tr>
+            <tr>
+              <td>Толщина центральной части / площадка под болт</td>
+              <td>в модели принято 18 мм → стойки до 48.6 мм</td>
+              <td>Предположение</td>
+              <td><span class="tag tag-bad">измерить</span></td>
+            </tr>
+            <tr>
+              <td>Болты</td>
+              <td>предположительно M14×1.5; головка и седло (R14/конус) неизвестны; в модели отверстие Ø26</td>
+              <td>Нужен осмотр и замер</td>
+              <td><span class="tag tag-bad">блокер</span></td>
+            </tr>
+            <tr>
+              <td>Зазор до суппорта, крыла, грузиков</td>
+              <td>неизвестно; ET35 + выступ накладки 26 мм — зона риска</td>
+              <td>Проверка на автомобиле</td>
+              <td><span class="tag tag-bad">проверить</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sources-line">
+        <span>Онлайн-источники:</span>
+        <a href="https://premiumwheels.de/en/18-inch-summer-wheels-original-Mercedes-A-Class-W177-CLA-C118-AMG-A1774011500/171737513" target="_blank" rel="noopener">premiumwheels.de — A1774011500, 7.5J×18 ET49</a>
+        <a href="https://www.mercedes-benz.de/passengercars.html" target="_blank" rel="noopener">Mercedes-Benz</a>
+        <a href="https://www.alloywheelsdirect.net/information/fitting_chart/mercedes-benz" target="_blank" rel="noopener">Alloy Wheels Direct — fitment</a>
+      </div>
+
+      <div class="measure-layout">
+        <div class="measure-head">
+          <div>
+            <h3>Чек-лист замеров</h3>
+            <p>Отмечайте пункты по мере замеров — прогресс сохраняется в этом браузере. Подробные инструкции — в <a href="docs/measurements.md">docs/measurements.md</a>.</p>
+          </div>
+          <div class="measure-progress" aria-live="polite"><strong id="check-count">0</strong><span>/ <span id="check-total">12</span> готово</span></div>
+        </div>
+        <div class="measure-grid" id="measure-grid">
+          <label class="measure-item"><input type="checkbox" data-check="marking"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Маркировка диска</b>Фото с внутренней стороны: 8Jx18 ET…, номер детали, клеймо.</span><span class="prio p0">P0</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="vin"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>VIN и комплектация</b>Проверить колёса по VIN / у дилера или в каталоге запчастей.</span><span class="prio p0">P0</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="rim_od"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Наружный диаметр кромки</b>Штангенциркуль или рулетка по внешнему краю обода.</span><span class="prio p0">P0</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="spoke_height"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Высота спиц</b>Линейка на кромках обода → до самой высокой точки спицы, по радиусу.</span><span class="prio p0">P0</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="hub_depth"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Глубина до ступицы</b>От линейки на кромках до плоскости ступицы.</span><span class="prio p0">P0</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="pad_thickness"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Толщина центральной части</b>От лицевой площадки под болт до ступичной плоскости.</span><span class="prio p0">P0</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="bolt"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Параметры болта</b>Резьба, длина, Ø и высота головки, форма седла (R14/конус), фото.</span><span class="prio p0">P0</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="width_et"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Ширина и фактический ET</b>Проверить маркировку 8J и вылет, при возможности — линейкой.</span><span class="prio p1">P1</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="tire"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Шина</b>Реальный размер: 225/45 R18 или 235/40 R18; высота боковины.</span><span class="prio p1">P1</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="clearance"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Зазоры</b>До суппорта, крыла, подкрылка; проверить на вывороте и с нагрузкой.</span><span class="prio p0">P0</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="valve"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Вентиль и грузики</b>Где находятся, чтобы предусмотреть вырезы и не перекрыть балансировку.</span><span class="prio p1">P1</span></label>
+          <label class="measure-item"><input type="checkbox" data-check="printer"><span class="box" aria-hidden="true"></span><span class="measure-text"><b>Принтер и материал</b>Модель, размер стола, сопло, материал (PETG/ASA/PC/PA-CF), камера.</span><span class="prio p0">P0</span></label>
+        </div>
+        <div class="measure-actions">
+          <button type="button" class="btn btn-small btn-ghost" id="reset-checks">Сбросить отметки</button>
+          <span class="mono">данные не уходят с компьютера</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section class="section wrap" id="plan">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num-chip">05</span> План работ</p>
+          <h2>Что сделано и что осталось</h2>
+        </div>
+        <p class="section-lead">Сначала снимаем размеры и закрываем вопросы по крепежу. Только потом — сегменты, печать и сборка. Порядок важен: печать «на угад» сожжёт пластик и время.</p>
+      </div>
+
+      <div class="plan-layout">
+        <div class="timeline card">
+          <h3>Сделано</h3>
+          <ol class="timeline-list">
+            <li><span class="tl-dot ok"></span><div><b>Разобрана задача и история v1–v4</b><span>Форма: выпуклое кольцо, поле, конус, гайка. Определены пробелы.</span></div></li>
+            <li><span class="tl-dot ok"></span><div><b>Создан проект и репозиторий</b><span>Папка <code>Aerodisc</code>, Git, remote <code>44Klic44/AeroDisc</code>, .gitignore.</span></div></li>
+            <li><span class="tl-dot ok"></span><div><b>Проверены и установлены программы</b><span>Blender 5.3, UltiMaker Cura 5.14.1, FreeCAD 26.3, Python-окружение проекта.</span></div></li>
+            <li><span class="tl-dot ok"></span><div><b>Исходник модели приведён в порядок</b><span><code>src/aerodisc_params.py</code> собирает v4 байт-в-байт с исходными STL; обе сетки watertight.</span></div></li>
+            <li><span class="tl-dot ok"></span><div><b>Собраны артефакты</b><span>STL, сцена <code>aerodisc_v4.blend</code>, рендер Cycles, офлайн 3D-вьюер и этот отчёт.</span></div></li>
+            <li><span class="tl-dot ok"></span><div><b>Найдены штатные размеры W177</b><span>7.5J×18 ET49, 5×112, DIA 66.6, M14×1.5; выявлено расхождение с объявлением.</span></div></li>
+          </ol>
+        </div>
+
+        <div class="stages">
+          <article class="stage card stage-now">
+            <div class="stage-head"><span class="stage-badge">Сейчас · P0</span><h3>Замеры и вводные</h3></div>
+            <ul class="check-list">
+              <li>Проверить VIN, фактический диск и маркировку с обратной стороны.</li>
+              <li>Снять 12 пунктов чек-листа: кромка, спицы, ступица, толщина центра, болты.</li>
+              <li>Проверить зазоры до суппорта и крыла с учётом ET35 / накладки.</li>
+              <li>Назвать модель принтера, стол, сопло, материал и наличие камеры.</li>
+              <li>Выбрать схему крепежа и найти токаря под стальные переходники.</li>
+            </ul>
+          </article>
+
+          <article class="stage card">
+            <div class="stage-head"><span class="stage-badge">После замеров · P1</span><h3>Модель и крепёж</h3></div>
+            <ul class="check-list">
+              <li>Занести реальные размеры в параметры, пересобрать профиль и зазоры 2–3 мм.</li>
+              <li>Спроектировать стойки под реальные болты и винты M8, исключить контакт с пластиком под моментом.</li>
+              <li>Добавить рёбра жёсткости, галтели, стенки и посадочные места под сегменты.</li>
+              <li>Сделать параметрическую CAD-модель (FreeCAD/STEP) для точных правок.</li>
+              <li>Разрезать на сегменты под стол принтера, добавить замки/шпонки и ориентацию печати.</li>
+            </ul>
+          </article>
+
+          <article class="stage card">
+            <div class="stage-head"><span class="stage-badge">Перед выездом · P2</span><h3>Прототип, печать, тест</h3></div>
+            <ul class="check-list">
+              <li>Напечатать пробный сегмент / шаблон 1:1 и проверить посадку на диск.</li>
+              <li>Напечатать полный комплект, склеить/скрепить сегменты, проверить геометрию и биение.</li>
+              <li>Собрать с токарными переходниками, законтрить резьбу, затянуть штатные болты моментом.</li>
+              <li>Балансировка колеса в сборе; проверка на подъёмнике и аккуратный тест на низкой скорости.</li>
+              <li>Регулярно проверять затяжку и состояние пластика; не выезжать на трассу без проверки мастером.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="missed card">
+        <h3>Что легко упустить в этой задаче</h3>
+        <div class="missed-grid">
+          <p><b>Вылет и ширина.</b> 8J ET35 против штатного 7.5J ET49 — внешний борт на 20,35 мм наружу. Колпак выступает ещё на 26 мм: край — примерно на 46 мм дальше штатной кромки.</p>
+          <p><b>Крепёж — деталь безопасности.</b> Нужны сертифицированные/проверенные стальные элементы, а не напечатанные «втулки».</p>
+          <p><b>Нагрев и скорость.</b> PLA и тонкие стенки не подходят. Нужны PETG/ASA/PC/PA-CF, рёбра, стойкость к вибрации и УФ.</p>
+          <p><b>Балансировка.</b> Асимметричный колпак и грузики меняют баланс колеса. После сборки — обязательная балансировка.</p>
+          <p><b>Совместимость с тормозами.</b> Проверить зазор до суппорта, особенно на AMG-комплектациях и при повороте руля.</p>
+          <p><b>Юридически и по бренду.</b> Не копировать логотип Rotiform; для публичных дорог учитывать требования к выступанию колёс и колпакам.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="section wrap" id="tools">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="num-chip">06</span> Инструменты</p>
+          <h2>Где смотреть и редактировать</h2>
+        </div>
+        <p class="section-lead">Всё уже установлено на этом ПК. Для просмотра модели не нужно ничего скачивать: откройте этот <code>index.html</code> в браузере.</p>
+      </div>
+
+      <div class="tools-grid">
+        <article class="tool card">
+          <div class="tool-top"><span class="tool-icon">B</span><span class="pill pill-ok">установлен</span></div>
+          <h3>Blender 5.3</h3>
+          <p>Просмотр и ручная правка сетки, рендер, материалы. Открыть <code>cad/aerodisc_v4.blend</code>.</p>
+          <code class="path">C:\Program Files\Blender Foundation\Blender 5.3\blender.exe</code>
+          <p class="hint">Если импортируете STL вручную — масштаб <b>0.001</b>, иначе 495 мм превратятся в 495 метров.</p>
+        </article>
+
+        <article class="tool card">
+          <div class="tool-top"><span class="tool-icon">C</span><span class="pill pill-ok">установлен</span></div>
+          <h3>UltiMaker Cura 5.14.1</h3>
+          <p>Слайсер: открыть STL, выбрать принтер и посмотреть, влезает ли деталь на стол.</p>
+          <code class="path">C:\Program Files\UltiMaker Cura 5.14.1\UltiMaker-Cura.exe</code>
+          <p class="hint">Сейчас Ø495 мм не влезет на типовой стол. Это нормально: сначала замеры, потом сегменты.</p>
+        </article>
+
+        <article class="tool card">
+          <div class="tool-top"><span class="tool-icon">F</span><span class="pill pill-ok">установлен</span></div>
+          <h3>FreeCAD 26.3</h3>
+          <p>Точное параметрическое моделирование и STEP для правок по размерам. STL открывается только как сетка.</p>
+          <code class="path">%LOCALAPPDATA%\Programs\FreeCAD 26.3\bin\freecad.exe</code>
+          <p class="hint">Пригодится на этапе P1, когда появятся реальные замеры.</p>
+        </article>
+
+        <article class="tool card">
+          <div class="tool-top"><span class="tool-icon">Py</span><span class="pill pill-ok">готово</span></div>
+          <h3>Параметрический генератор</h3>
+          <p>Все размеры — константы в начале файла. Поменяли число — пересобрали STL одной командой.</p>
+          <code class="path">.\.venv\Scripts\python.exe src\aerodisc_params.py</code>
+          <p class="hint">После пересборки запустите <code>scripts/build_web_data.py</code> и <code>npm run build</code> в <code>web/</code>, чтобы обновить 3D-вьюер.</p>
+        </article>
+      </div>
+
+      <div class="ai card">
+        <div class="ai-head">
+          <div>
+            <p class="eyebrow"><span class="num-chip">AI</span> Бесплатные API</p>
+            <h3>Чем помогать с моделью и кодом</h3>
+          </div>
+          <p>Лучший результат дают сильные reasoning/coding-модели. Бесплатный API — это лимиты, а не безлимит; тарифы и названия моделей меняются, проверяйте кабинеты по ссылкам.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table compact">
+            <colgroup>
+              <col style="width:19%">
+              <col style="width:29%">
+              <col style="width:23%">
+              <col style="width:29%">
+            </colgroup>
+            <thead><tr><th>Сервис</th><th>Что даёт</th><th>Ориентир по лимитам</th><th>Роль в проекте</th></tr></thead>
+            <tbody>
+              <tr><td><b>OpenRouter</b><br><span class="muted">openrouter.ai</span></td><td>Один OpenAI-совместимый API ко многим моделям; бесплатные варианты с суффиксом <code>:free</code></td><td>20 запросов/мин; 50 запросов/день, 1000/день после покупки от $10</td><td><span class="tag tag-ok">рекомендую</span> перебирать актуальные бесплатные coding-модели под Python/CAD</td></tr>
+              <tr><td><b>Google AI Studio / Gemini API</b><br><span class="muted">ai.google.dev</span></td><td>Бесплатный тариф Gemini API, большой контекст, анализ текста и изображений</td><td>Зависит от модели и региона; лимиты — в AI Studio Rate Limit</td><td>Разбор документации, фото замеров, длинные ТЗ</td></tr>
+              <tr><td><b>Groq</b><br><span class="muted">console.groq.com</span></td><td>Очень быстрый бесплатный тариф на open-weight моделях</td><td>Порядка 30 запросов/мин и 1000/день на часть моделей</td><td>Быстрые итерации по скриптам и расчётам</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ai-foot">
+          <p><b>Практика:</b> начните с OpenRouter → выберите актуальную бесплатную модель для кода → дайте ей <code>src/aerodisc_params.py</code> и <code>docs/measurements.md</code>. Для расчётов передавайте только размеры, без VIN, номеров и личных данных.</p>
+          <a class="btn btn-small btn-ghost" href="docs/ai-assistants.md">Подробнее в docs/ai-assistants.md</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>AeroDisc</strong> · черновик v4 · 22.12.2026
+        <p>Личный инженерный проект. Модель не проверена на реальном автомобиле; крепёж и печать требуют проверки специалистом.</p>
+      </div>
+      <div class="footer-links">
+        <a href="README.md">README.md</a>
+        <a href="docs/measurements.md">Замеры</a>
+        <a href="docs/ai-assistants.md">AI API</a>
+        <a href="https://github.com/44Klic44/AeroDisc" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/models-data.js"></script>
+  <script src="assets/viewer.bundle.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

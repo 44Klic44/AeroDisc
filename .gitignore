@@ -1,0 +1,12 @@
+# Python venv
+.venv/
+__pycache__/
+*.pyc
+
+# Node (для пересборки 3D-вьюера)
+web/node_modules/
+
+# Системный мусор
+Thumbs.db
+desktop.ini
+.DS_Store
